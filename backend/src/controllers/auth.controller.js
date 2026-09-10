@@ -19,19 +19,75 @@ export async function Register(req, res) {
     { expiresIn: "1d" },
   );
 
-  await sendEmail({
-    to: email,
-    subject: "Welcome to StudyHubAi!",
-    html: `
-                <p>Hi ${username},</p>
-                <p>Thank you for registering at <strong>StudyHubAi</strong>. We're excited to have you on board!</p>
-                  <p>Please verify your email address by clicking the link below:</p>
-                <a href="http://localhost:5173/verify-email?token=${tokenVerification}">Verify Email</a>
-                <p>If you did not create an account, please ignore this email.</p>
-                <p>Best regards,<br>The StudyHubAi Team</p>
-        `,
-  });
+await sendEmail({
+  to: email,
+  subject: "Verify your email address – StudyHubAi",
+  html: `
+    <div style="margin:0; padding:40px 20px; background-color:#f5f7fb; font-family:Arial, Helvetica, sans-serif;">
+      <div style="max-width:600px; margin:0 auto; background:#ffffff; border-radius:12px; padding:40px;">
 
+        <h1 style="margin:0 0 24px; color:#111827; font-size:28px;">
+          Welcome to StudyHubAi 👋
+        </h1>
+
+        <p style="margin:0 0 16px; color:#374151; font-size:16px; line-height:1.6;">
+          Hi ${username},
+        </p>
+
+        <p style="margin:0 0 16px; color:#374151; font-size:16px; line-height:1.6;">
+          Thanks for creating your StudyHubAi account. We're excited to have you with us!
+        </p>
+
+        <p style="margin:0 0 24px; color:#374151; font-size:16px; line-height:1.6;">
+          To get started, please verify your email address by clicking the button below:
+        </p>
+
+        <div style="text-align:center; margin:30px 0;">
+          <a
+            href="http://localhost:5173/verify-email?token=${tokenVerification}"
+            style="
+              display:inline-block;
+              padding:14px 28px;
+              background:#4f46e5;
+              color:#ffffff;
+              text-decoration:none;
+              border-radius:8px;
+              font-size:16px;
+              font-weight:600;
+            "
+          >
+            Verify My Email
+          </a>
+        </div>
+
+        <p style="margin:0 0 16px; color:#6b7280; font-size:14px; line-height:1.6;">
+          If the button above doesn't work, copy and paste the following link into your browser:
+        </p>
+
+        <p style="margin:0 0 24px; word-break:break-all; font-size:13px;">
+          <a
+            href="http://localhost:5173/verify-email?token=${tokenVerification}"
+            style="color:#4f46e5;"
+          >
+            http://localhost:5173/verify-email?token=${tokenVerification}
+          </a>
+        </p>
+
+        <p style="margin:0 0 16px; color:#6b7280; font-size:14px; line-height:1.6;">
+          If you didn't create a StudyHubAi account, you can safely ignore this email.
+        </p>
+
+        <hr style="border:none; border-top:1px solid #e5e7eb; margin:30px 0;">
+
+        <p style="margin:0; color:#6b7280; font-size:13px; line-height:1.5;">
+          Best regards,<br>
+          <strong style="color:#374151;">The StudyHubAi Team</strong>
+        </p>
+
+      </div>
+    </div>
+  `,
+});
   return res.status(201).json({
     message: "User registered successfully",
     user: {

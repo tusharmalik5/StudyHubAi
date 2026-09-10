@@ -9,7 +9,7 @@ export async function upsertChunks(chunks, chatId, pdfId) {
 
         vectors.push({
             id: `${pdfId}-chunk-${i}`,
-            values: Array.from(embedding),  // yahan fix kiya
+            values: Array.from(embedding), 
             metadata: {
                 chatId: chatId.toString(),
                 pdfId: pdfId.toString(),
